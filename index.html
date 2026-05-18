@@ -1,0 +1,109 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор надежных паролей онлайн — Создать сложный пароль</title>
+    <meta name="description" content="Бесплатный онлайн генератор безопасных паролей. Создавайте надежные, устойчивые к взлому пароли в один клик. Настраиваемая длина и символы.">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); max-width: 450px; width: 100%; }
+        h1 { font-size: 24px; text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        .result-container { display: flex; background: #f1f3f5; border-radius: 6px; padding: 12px; margin-bottom: 20px; align-items: center; justify-content: space-between; border: 1px solid #e9ecef; }
+        #passwordDisplay { font-family: 'Courier New', Courier, monospace; font-size: 18px; font-weight: bold; word-break: break-all; color: #2b3a4a; }
+        .btn-copy { background: #3498db; border: none; color: white; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-copy:hover { background: #2980b9; }
+        .setting { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; color: #495057; }
+        input[type="number"] { width: 60px; padding: 5px; border: 1px solid #ced4da; border-radius: 4px; font-size: 16px; text-align: center; }
+        button.generate { width: 100%; padding: 12px; background: #2ecc71; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 15px; transition: background 0.2s; }
+        button.generate:hover { background: #27ae60; }
+        .faq { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; font-size: 14px; color: #6c757d; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Генератор паролей</h1>
+    
+    <div class="result-container">
+        <span id="passwordDisplay">Нажмите «Создать»</span>
+        <button class="btn-copy" onclick="copyPassword()">Копировать</button>
+    </div>
+    
+    <div class="setting">
+        <label for="length">Длина пароля (от 6 до 32):</label>
+        <input type="number" id="length" min="6" max="32" value="12">
+    </div>
+    <div class="setting">
+        <label for="uppercase">Включать БОЛЬШИЕ буквы</label>
+        <input type="checkbox" id="uppercase" checked>
+    </div>
+    <div class="setting">
+        <label for="lowercase">Включать маленькие буквы</label>
+        <input type="checkbox" id="lowercase" checked>
+    </div>
+    <div class="setting">
+        <label for="numbers">Включать цифры</label>
+        <input type="checkbox" id="numbers" checked>
+    </div>
+    <div class="setting">
+        <label for="symbols">Включать спецсимволы (%$#@!)</label>
+        <input type="checkbox" id="symbols" checked>
+    </div>
+    
+    <button class="generate" onclick="generatePassword()">Создать пароль</button>
+
+    <div class="faq">
+        <h3>Как проверить надежность пароля?</h3>
+        <p>Надежный пароль должен состоять минимум из 12 символов, содержать буквы разного регистра, цифры и специальные знаки. Никогда не используйте один пароль для нескольких сайтов.</p>
+    </div>
+</div>
+
+<script>
+function generatePassword() {
+    const length = parseInt(document.getElementById('length').value);
+    const hasUpper = document.getElementById('uppercase').checked;
+    const hasLower = document.getElementById('lowercase').checked;
+    const hasNumber = document.getElementById('numbers').checked;
+    const hasSymbol = document.getElementById('symbols').checked;
+    
+    const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+    const numberChars = '0123456789';
+    const symbolChars = '!@#$%^&*()_+~`|}{[]:;?><,./-=';
+    
+    let allowedChars = '';
+    if (hasUpper) allowedChars += upperChars;
+    if (hasLower) allowedChars += lowerChars;
+    if (hasNumber) allowedChars += numberChars;
+    if (hasSymbol) allowedChars += symbolChars;
+    
+    if (allowedChars === '') {
+        alert('Выберите хотя бы один параметр для генерации!');
+        return;
+    }
+    
+    let password = '';
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * allowedChars.length);
+        password += allowedChars[randomIndex];
+    }
+    
+    document.getElementById('passwordDisplay').innerText = password;
+}
+
+function copyPassword() {
+    const passwordText = document.getElementById('passwordDisplay').innerText;
+    if (passwordText === 'Нажмите «Создать»') return;
+    
+    navigator.clipboard.writeText(passwordText).then(() => {
+        alert('Пароль скопирован в буфер обмена!');
+    }).catch(err => {
+        alert('Ошибка при копировании: ', err);
+    });
+}
+</script>
+
+</body>
+</html>
